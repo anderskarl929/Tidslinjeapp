@@ -1,0 +1,92 @@
+/* ─── Event Dot — Brass Stud ─── */
+.timeline-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 5;
+  --dot-color: var(--cat-default);
+}
+
+.timeline-dot__circle {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--dot-color);
+  border: 2.5px solid #fff;
+  box-shadow:
+    0 0 0 2px var(--dot-color),
+    0 1px 4px rgba(0, 0, 0, 0.12);
+  transition:
+    transform var(--transition-speed) cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow var(--transition-speed) ease,
+    width var(--transition-speed) ease,
+    height var(--transition-speed) ease;
+}
+
+/* Title tooltip on hover */
+.timeline-dot::before {
+  content: attr(title);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.25rem 0.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity var(--transition-speed) ease,
+    transform var(--transition-speed) ease;
+  z-index: 20;
+  box-shadow: var(--shadow-md);
+}
+
+.timeline-dot--below::before {
+  bottom: auto;
+  top: calc(100% + 6px);
+  transform: translateX(-50%) translateY(-4px);
+}
+
+.timeline-dot:hover::before {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Hover state */
+.timeline-dot:hover .timeline-dot__circle {
+  transform: scale(1.5);
+  box-shadow:
+    0 0 0 2px var(--dot-color),
+    0 0 20px color-mix(in srgb, var(--dot-color) 40%, transparent);
+}
+
+/* Selected state */
+.timeline-dot--selected .timeline-dot__circle {
+  transform: scale(1.6);
+  width: 14px;
+  height: 14px;
+  box-shadow:
+    0 0 0 3px var(--dot-color),
+    0 0 24px color-mix(in srgb, var(--dot-color) 50%, transparent);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.timeline-dot--selected::before {
+  display: none;
+}

@@ -1,0 +1,185 @@
+/* ─── Timeline Container ─── */
+.timeline {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.timeline__scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+.timeline__scroll::-webkit-scrollbar {
+  height: 5px;
+}
+
+.timeline__scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.timeline__scroll::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 3px;
+}
+
+.timeline__scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-dim);
+}
+
+/* ─── Canvas ─── */
+.timeline__canvas {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Cards Above / Below ─── */
+.timeline__cards--above {
+  position: relative;
+  height: 220px;
+  flex-shrink: 0;
+}
+
+.timeline__cards--below {
+  position: relative;
+  height: 220px;
+  flex-shrink: 0;
+}
+
+/* ─── The Horizontal Line Area ─── */
+.timeline__line-area {
+  position: relative;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.timeline__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-accent-dim) 5%,
+    var(--color-accent) 50%,
+    var(--color-accent-dim) 95%,
+    transparent 100%
+  );
+  opacity: 0.6;
+}
+
+/* Soft warm shadow under the line */
+.timeline__line::after {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 0;
+  bottom: -6px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(158, 124, 46, 0.06) 30%,
+    rgba(158, 124, 46, 0.1) 50%,
+    rgba(158, 124, 46, 0.06) 70%,
+    transparent 100%
+  );
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+/* ─── Year Markers ─── */
+.timeline__year-marker {
+  position: absolute;
+  top: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline__year-tick {
+  width: 1px;
+  height: 14px;
+  background: var(--color-accent);
+  opacity: 0.35;
+  margin-top: 4px;
+}
+
+.timeline__year-label {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+  white-space: nowrap;
+  user-select: none;
+  letter-spacing: 0.08em;
+  transition: color var(--transition-speed) ease;
+}
+
+.timeline__year-marker:hover .timeline__year-label {
+  color: var(--color-accent);
+}
+
+/* ─── Card Anchor Positioning ─── */
+.timeline__card-anchor {
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+/* Connector line between dot and card */
+.timeline__card-anchor::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-accent),
+    transparent
+  );
+  transform: translateX(-50%);
+  opacity: 0.4;
+}
+
+.timeline__cards--above .timeline__card-anchor {
+  bottom: 0;
+}
+
+.timeline__cards--above .timeline__card-anchor::after {
+  top: 100%;
+  height: 24px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--color-accent)
+  );
+}
+
+.timeline__cards--below .timeline__card-anchor {
+  top: 0;
+}
+
+.timeline__cards--below .timeline__card-anchor::after {
+  bottom: 100%;
+  height: 24px;
+  background: linear-gradient(
+    to top,
+    transparent,
+    var(--color-accent)
+  );
+}
